@@ -4,7 +4,7 @@ The single source of truth for the shared YOBO design language. Version 1 expose
 
 ## Install and use
 
-Install the restricted package from MAINTAIN's GitHub Packages registry, then choose exactly one theme per application entry point. Repository creation, package publication, and consumer-repository access are release-owner operations; they are not performed by this source build.
+Install the public package from MAINTAIN's GitHub Packages registry, then choose exactly one theme per application entry point. The source repository and package are public because the emitted design tokens are already delivered to every website visitor; no credential or private application data belongs in this repository.
 
 Plain CSS:
 
@@ -80,9 +80,9 @@ Generated files are committed for review and package consumption. Never edit `di
 
 ## Release and SemVer contract
 
-Releases are immutable, restricted GitHub Packages artifacts. CI must pass `npm ci`, `npm run check`, `npm run build`, and `npm run pack:check` before publication. The release workflow runs for `v*` tags, refuses a tag that is not exactly `v<package.json version>`, repeats the checks and pack smoke test, and publishes through its repository-scoped `GITHUB_TOKEN`. It uses no PAT, VPS secret, or application secret.
+Releases are immutable, public GitHub Packages artifacts. CI must pass `npm ci`, `npm run check`, `npm run build`, and `npm run pack:check` before publication. The release workflow runs for `v*` tags, refuses a tag that is not exactly `v<package.json version>`, repeats the checks and pack smoke test, and publishes through its repository-scoped `GITHUB_TOKEN`. It uses no PAT, VPS secret, or application secret.
 
-Before the first consumer install, a GitHub organization owner must create/approve the repository and grant the `yobo-life` and `yobo-pro` repositories Actions read access to the restricted package. Consumer workflows then use their own repository `GITHUB_TOKEN` with `packages: read`; this source repository never distributes a long-lived registry credential.
+Consumer workflows authenticate with their own repository `GITHUB_TOKEN` and `packages: read`; this source repository never distributes a long-lived registry credential. Public visibility removes private-package storage billing and cross-repository access grants while the pinned package version keeps production builds reproducible.
 
 - **Major:** remove or rename an export/token, change a token type or meaning, change an existing resolved token value, or change the emitted CSS/JS contract.
 - **Minor:** add a backward-compatible token, theme, or artifact.
