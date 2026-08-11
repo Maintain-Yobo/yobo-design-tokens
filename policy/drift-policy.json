@@ -21,6 +21,8 @@
     ".jsx",
     ".mjs",
     ".cjs",
+    ".html",
+    ".svg",
     ".ts",
     ".tsx",
     ".vue",

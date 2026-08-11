@@ -26,6 +26,9 @@
         },
         "accent": {
           "$value": "{primitive.color.sun.primary}"
+        },
+        "highlight": {
+          "$value": "{primitive.color.sun.primary}"
         }
       },
       "digital": {

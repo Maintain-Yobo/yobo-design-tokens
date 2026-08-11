@@ -99,8 +99,14 @@ test('sources use typed DTCG leaves and themes contain aliases only', () => {
 });
 
 test('public identifiers are semantic, product-neutral, and collision-free', () => {
+  const publicPathsByTheme = new Map();
+
   for (const [theme, document] of Object.entries(themes)) {
     const tokens = resolveSemanticTokens(foundation, document);
+    publicPathsByTheme.set(
+      theme,
+      tokens.map((token) => token.path.slice(1).join('.')).sort(),
+    );
     for (const token of tokens) {
       assert.equal(token.path[0], 'semantic');
       assert.doesNotMatch(token.path.slice(1).join('.'), /(^|\.)(life|pro)(\.|$)/i);
@@ -108,6 +114,12 @@ test('public identifiers are semantic, product-neutral, and collision-free', () 
     assertNoNameCollisions(tokens, cssVariableName, `${theme} CSS`);
     assertNoNameCollisions(tokens, tailwindVariableName, `${theme} Tailwind`);
   }
+
+  assert.deepEqual(
+    publicPathsByTheme.get('life'),
+    publicPathsByTheme.get('pro'),
+    'Life and Pro must expose the same public token shape',
+  );
 });
 
 test('brand values and shared neutral roles match the current applications', () => {
@@ -124,6 +136,7 @@ test('brand values and shared neutral roles match the current applications', () 
   assert.equal(tokenAt(pro, 'color.brand.primaryDark'), '#000080');
   assert.equal(tokenAt(pro, 'color.digital.blue'), '#4d4dff');
   assert.equal(tokenAt(pro, 'color.brand.highlight'), '#656de0');
+  assert.equal(tokenAt(pro, 'color.relatedBrand.highlight'), '#ffe880');
   assert.equal(tokenAt(pro, 'color.text.muted'), '#c2c2c2');
   assert.equal(tokenAt(pro, 'color.text.subtle'), '#878787');
   assert.equal(tokenAt(pro, 'color.text.inactive'), '#a9a9a9');
@@ -181,8 +194,10 @@ test('drift checker catches legacy names and hard-coded brand values', async (co
   context.after(() => rm(temporaryRoot, { recursive: true, force: true }));
   const cleanFile = join(temporaryRoot, 'clean.css');
   const driftingFile = join(temporaryRoot, 'drifting.css');
+  const driftingSvg = join(temporaryRoot, 'drifting.svg');
   await writeFile(cleanFile, '.button { color: var(--yobo-color-action-primary); }\n');
   await writeFile(driftingFile, '.old { color: #4D4DFF; background: var(--color-yobo-blue); }\n');
+  await writeFile(driftingSvg, '<svg><path fill="#FFE880" /></svg>\n');
 
   assert.deepEqual(await findDrift([cleanFile]), []);
   const violations = await findDrift([driftingFile]);
@@ -191,4 +206,7 @@ test('drift checker catches legacy names and hard-coded brand values', async (co
     violations.map(({ kind }) => kind).sort(),
     ['brand literal', 'legacy custom property prefix'],
   );
+
+  const svgViolations = await findDrift([temporaryRoot]);
+  assert.equal(svgViolations.filter(({ file }) => file === driftingSvg).length, 1);
 });

@@ -27,6 +27,7 @@
   --color-login-field-overlay: var(--yobo-color-login-field-overlay);
   --color-login-foreground: var(--yobo-color-login-foreground);
   --color-related-brand-accent: var(--yobo-color-related-brand-accent);
+  --color-related-brand-highlight: var(--yobo-color-related-brand-highlight);
   --color-related-brand-primary: var(--yobo-color-related-brand-primary);
   --color-surface-dark: var(--yobo-color-surface-dark);
   --color-surface-default: var(--yobo-color-surface-default);

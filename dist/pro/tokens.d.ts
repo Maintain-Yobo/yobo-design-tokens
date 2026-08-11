@@ -39,6 +39,7 @@ export declare const tokens: {
     };
     readonly relatedBrand: {
       readonly accent: "#ffe880";
+      readonly highlight: "#ffe880";
       readonly primary: "#00405a";
     };
     readonly surface: {

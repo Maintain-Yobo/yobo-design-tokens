@@ -46,6 +46,7 @@ export const tokens = deepFreeze({
     },
     "relatedBrand": {
       "accent": "#ffe880",
+      "highlight": "#ffe880",
       "primary": "#00405a"
     },
     "surface": {
