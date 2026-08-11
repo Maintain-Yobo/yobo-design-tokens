@@ -13,7 +13,7 @@
     "url": "git+https://github.com/Maintain-Yobo/yobo-design-tokens.git"
   },
   "publishConfig": {
-    "access": "restricted",
+    "access": "public",
     "registry": "https://npm.pkg.github.com"
   },
   "engines": {
