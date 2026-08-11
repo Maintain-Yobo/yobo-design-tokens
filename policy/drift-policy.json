@@ -1,0 +1,29 @@
+{
+  "legacyCustomPropertyPrefixes": [
+    "--color-yobo-"
+  ],
+  "brandHexValues": [
+    "#00405a",
+    "#002a3b",
+    "#ffe880",
+    "#ffd633",
+    "#0000ff",
+    "#000080",
+    "#4d4dff",
+    "#656de0"
+  ],
+  "scannableExtensions": [
+    ".css",
+    ".scss",
+    ".sass",
+    ".less",
+    ".js",
+    ".jsx",
+    ".mjs",
+    ".cjs",
+    ".ts",
+    ".tsx",
+    ".vue",
+    ".svelte"
+  ]
+}

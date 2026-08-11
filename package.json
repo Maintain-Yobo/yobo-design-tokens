@@ -1,0 +1,60 @@
+{
+  "name": "@maintain-yobo/design-tokens",
+  "version": "1.0.0",
+  "description": "Shared DTCG design tokens for MAINTAIN YOBO products.",
+  "type": "module",
+  "bin": {
+    "design-tokens": "./bin/design-tokens.mjs"
+  },
+  "license": "UNLICENSED",
+  "private": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Maintain-Yobo/yobo-design-tokens.git"
+  },
+  "publishConfig": {
+    "access": "restricted",
+    "registry": "https://npm.pkg.github.com"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "policy",
+    "tokens",
+    "README.md"
+  ],
+  "exports": {
+    "./life/variables.css": "./dist/life/variables.css",
+    "./life/tailwind.css": "./dist/life/tailwind.css",
+    "./life/tokens.js": {
+      "types": "./dist/life/tokens.d.ts",
+      "import": "./dist/life/tokens.js",
+      "default": "./dist/life/tokens.js"
+    },
+    "./pro/variables.css": "./dist/pro/variables.css",
+    "./pro/tailwind.css": "./dist/pro/tailwind.css",
+    "./pro/tokens.js": {
+      "types": "./dist/pro/tokens.d.ts",
+      "import": "./dist/pro/tokens.js",
+      "default": "./dist/pro/tokens.js"
+    },
+    "./tokens/foundation.json": "./tokens/foundation.tokens.json",
+    "./tokens/life.json": "./tokens/themes/life.tokens.json",
+    "./tokens/pro.json": "./tokens/themes/pro.tokens.json",
+    "./policy.json": "./policy/drift-policy.json",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "check": "npm run build && npm test",
+    "pack:check": "node scripts/pack-smoke.mjs",
+    "prepack": "npm run check"
+  },
+  "devDependencies": {
+    "style-dictionary": "5.5.1"
+  }
+}
