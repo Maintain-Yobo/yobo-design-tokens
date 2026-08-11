@@ -1,0 +1,158 @@
+{
+  "$description": "Brand-independent primitive values. Applications consume semantic theme aliases, never these primitives directly.",
+  "primitive": {
+    "color": {
+      "$type": "color",
+      "neutral": {
+        "white": {
+          "$value": "#ffffff"
+        },
+        "softWhite": {
+          "$value": "#f0f2fa"
+        },
+        "100": {
+          "$value": "#f2f2f2"
+        },
+        "200": {
+          "$value": "#e7e7e7"
+        },
+        "300": {
+          "$value": "#c2c2c2"
+        },
+        "400": {
+          "$value": "#a9a9a9"
+        },
+        "500": {
+          "$value": "#878787"
+        },
+        "800": {
+          "$value": "#333333"
+        },
+        "900": {
+          "$value": "#1d1d1d"
+        },
+        "black": {
+          "$value": "#000000"
+        }
+      },
+      "ocean": {
+        "primary": {
+          "$value": "#00405a"
+        },
+        "dark": {
+          "$value": "#002a3b"
+        }
+      },
+      "sun": {
+        "primary": {
+          "$value": "#ffe880"
+        },
+        "strong": {
+          "$value": "#ffd633"
+        }
+      },
+      "digital": {
+        "electric": {
+          "$value": "#0000ff"
+        },
+        "blue": {
+          "$value": "#4d4dff"
+        },
+        "highlight": {
+          "$value": "#656de0"
+        },
+        "navy": {
+          "$value": "#000080"
+        }
+      },
+      "alpha": {
+        "white08": {
+          "$value": "#ffffff14"
+        },
+        "white35": {
+          "$value": "#ffffff59"
+        },
+        "white70": {
+          "$value": "#ffffffb3"
+        }
+      }
+    },
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "sans": {
+          "$value": [
+            "Exo",
+            "sans-serif"
+          ]
+        }
+      },
+      "size": {
+        "$type": "dimension",
+        "xs": {
+          "$value": "0.8125rem"
+        },
+        "base": {
+          "$value": "0.94rem"
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "regular": {
+          "$value": 400
+        },
+        "medium": {
+          "$value": 500
+        },
+        "semibold": {
+          "$value": 600
+        },
+        "bold": {
+          "$value": 700
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "0.25rem"
+      },
+      "md": {
+        "$value": "0.5rem"
+      },
+      "lg": {
+        "$value": "1rem"
+      },
+      "full": {
+        "$value": "9999px"
+      }
+    },
+    "spacing": {
+      "$type": "dimension",
+      "xs": {
+        "$value": "0.25rem"
+      },
+      "sm": {
+        "$value": "0.5rem"
+      },
+      "md": {
+        "$value": "1rem"
+      },
+      "lg": {
+        "$value": "1.5rem"
+      },
+      "xl": {
+        "$value": "2rem"
+      }
+    },
+    "gradient": {
+      "$type": "string",
+      "staticLight": {
+        "$value": "linear-gradient(90deg, hsla(0, 0%, 100%, 0.8) 49.01%, hsla(240, 100%, 95%, 0.8) 54.38%, hsla(240, 100%, 74%, 0.8) 70.48%, hsla(240, 100%, 50%, 0.8) 89.27%)"
+      },
+      "staticDark": {
+        "$value": "linear-gradient(90deg, hsla(0, 0%, 11%, 1) 30%, hsla(240, 100%, 25%, 1) 60%, hsla(240, 100%, 50%, 1) 87%)"
+      }
+    }
+  }
+}

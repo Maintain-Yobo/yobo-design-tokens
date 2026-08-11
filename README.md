@@ -1,0 +1,91 @@
+# `@maintain-yobo/design-tokens`
+
+The single source of truth for the shared YOBO design language. Version 1 exposes two separately built themes while keeping every consumer-facing token name semantic and product-neutral.
+
+## Install and use
+
+Install the restricted package from MAINTAIN's GitHub Packages registry, then choose exactly one theme per application entry point. Repository creation, package publication, and consumer-repository access are release-owner operations; they are not performed by this source build.
+
+Plain CSS:
+
+```css
+@import '@maintain-yobo/design-tokens/life/variables.css';
+
+.login {
+  color: var(--yobo-color-login-foreground);
+  background: linear-gradient(
+    145deg,
+    var(--yobo-color-login-background-start),
+    var(--yobo-color-login-background-end)
+  );
+}
+```
+
+Tailwind CSS v4:
+
+```css
+@import 'tailwindcss';
+@import '@maintain-yobo/design-tokens/pro/variables.css';
+@import '@maintain-yobo/design-tokens/pro/tailwind.css';
+```
+
+`tailwind.css` contains an `@theme static` block. It creates semantic utilities such as `bg-brand-primary`, `text-text-muted`, `text-digital-blue`, `rounded-md`, and `p-md`. It references the custom properties from `variables.css`, so import the variables first.
+
+JavaScript and TypeScript:
+
+```ts
+import tokens from '@maintain-yobo/design-tokens/pro/tokens.js';
+
+const loginGradient = `linear-gradient(145deg, ${tokens.color.login.backgroundStart}, ${tokens.color.login.backgroundEnd})`;
+```
+
+The JavaScript object is deeply frozen and the adjacent declaration file preserves its nested, read-only shape.
+
+## Public exports
+
+Each theme provides:
+
+- `@maintain-yobo/design-tokens/life/variables.css`
+- `@maintain-yobo/design-tokens/life/tailwind.css`
+- `@maintain-yobo/design-tokens/life/tokens.js`
+- the same three exports below `/pro/`
+
+Raw DTCG sources are available as `/tokens/foundation.json`, `/tokens/life.json`, and `/tokens/pro.json`. The machine-readable drift policy is exported as `/policy.json`.
+
+The stable semantic roles include `color.brand`, `color.relatedBrand`, `color.digital`, `color.background`, `color.surface`, `color.text`, `color.border`, `color.action`, the complete `color.login` context, and `gradient.staticLight`/`gradient.staticDark`. Typography, radii, and spacing use the same product-neutral structure.
+
+## Guard consumers against drift
+
+The package ships one central checker. It rejects the known legacy `--color-yobo-*` names and hard-coded distinctive brand hex values, recursively skipping generated/dependency directories.
+
+```sh
+npx design-tokens check --theme life packages/react-router/app packages/payload/src
+npx design-tokens check --theme pro packages/react-router/app packages/payload/src
+```
+
+Pass explicit consumer source paths; do not point it at this package's token source.
+
+## Source and build contract
+
+- `tokens/foundation.tokens.json` owns primitive values.
+- `tokens/themes/*.tokens.json` contains aliases only. A theme never repeats a raw value.
+- `npm run build` runs Style Dictionary 5.5.1 and replaces `dist/` deterministically.
+- `npm test` validates DTCG shape and aliases, identifier collisions, approved brand values, WCAG AA login contrast, deterministic output, and the drift checker.
+- `npm run check` builds and runs the full test suite.
+- `npm run pack:check` creates the real tarball in an isolated temporary directory, installs it into an empty consumer, and resolves/imports every public artifact class.
+
+The v1 source uses the supported DTCG subset of `$type`, `$value`, inherited types, and curly-brace aliases. Colors intentionally remain hex strings because this matches the current applications and Style Dictionary 5.5.1 builds them reliably. It does not claim the structured color-object representation from the DTCG 2025.10 format; adopting that representation requires an explicitly tested migration.
+
+Generated files are committed for review and package consumption. Never edit `dist/` directly.
+
+## Release and SemVer contract
+
+Releases are immutable, restricted GitHub Packages artifacts. CI must pass `npm ci`, `npm run check`, `npm run build`, and `npm run pack:check` before publication. The release workflow runs for `v*` tags, refuses a tag that is not exactly `v<package.json version>`, repeats the checks and pack smoke test, and publishes through its repository-scoped `GITHUB_TOKEN`. It uses no PAT, VPS secret, or application secret.
+
+Before the first consumer install, a GitHub organization owner must create/approve the repository and grant the `yobo-life` and `yobo-pro` repositories Actions read access to the restricted package. Consumer workflows then use their own repository `GITHUB_TOKEN` with `packages: read`; this source repository never distributes a long-lived registry credential.
+
+- **Major:** remove or rename an export/token, change a token type or meaning, change an existing resolved token value, or change the emitted CSS/JS contract.
+- **Minor:** add a backward-compatible token, theme, or artifact.
+- **Patch:** documentation, tests, build fixes, and output changes that do not alter the public names, types, or resolved values.
+
+This intentionally treats visual changes as breaking: applications can upgrade without receiving an unreviewed rebrand.

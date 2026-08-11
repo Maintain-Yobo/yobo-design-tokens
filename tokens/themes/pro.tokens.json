@@ -1,0 +1,214 @@
+{
+  "$description": "Semantic aliases for the high-contrast digital theme.",
+  "semantic": {
+    "color": {
+      "$type": "color",
+      "brand": {
+        "primary": {
+          "$value": "{primitive.color.digital.electric}"
+        },
+        "primaryDark": {
+          "$value": "{primitive.color.digital.navy}"
+        },
+        "accent": {
+          "$value": "{primitive.color.neutral.100}"
+        },
+        "accentHover": {
+          "$value": "{primitive.color.neutral.200}"
+        },
+        "highlight": {
+          "$value": "{primitive.color.digital.highlight}"
+        }
+      },
+      "relatedBrand": {
+        "primary": {
+          "$value": "{primitive.color.ocean.primary}"
+        },
+        "accent": {
+          "$value": "{primitive.color.sun.primary}"
+        },
+        "highlight": {
+          "$value": "{primitive.color.sun.primary}"
+        }
+      },
+      "digital": {
+        "blue": {
+          "$value": "{primitive.color.digital.blue}"
+        },
+        "highlight": {
+          "$value": "{primitive.color.digital.highlight}"
+        }
+      },
+      "background": {
+        "primary": {
+          "$value": "{primitive.color.neutral.black}"
+        },
+        "primaryDark": {
+          "$value": "{primitive.color.neutral.900}"
+        }
+      },
+      "surface": {
+        "default": {
+          "$value": "{primitive.color.neutral.black}"
+        },
+        "subtle": {
+          "$value": "{primitive.color.neutral.900}"
+        },
+        "elevated": {
+          "$value": "{primitive.color.neutral.800}"
+        },
+        "dark": {
+          "$value": "{primitive.color.neutral.900}"
+        }
+      },
+      "text": {
+        "primary": {
+          "$value": "{primitive.color.neutral.100}"
+        },
+        "muted": {
+          "$value": "{primitive.color.neutral.300}"
+        },
+        "subtle": {
+          "$value": "{primitive.color.neutral.500}"
+        },
+        "inactive": {
+          "$value": "{primitive.color.neutral.400}"
+        },
+        "inverse": {
+          "$value": "{primitive.color.neutral.black}"
+        },
+        "link": {
+          "$value": "{primitive.color.neutral.100}"
+        }
+      },
+      "border": {
+        "default": {
+          "$value": "{primitive.color.neutral.500}"
+        },
+        "strong": {
+          "$value": "{primitive.color.neutral.300}"
+        },
+        "focus": {
+          "$value": "{primitive.color.digital.electric}"
+        }
+      },
+      "action": {
+        "primary": {
+          "$value": "{primitive.color.digital.electric}"
+        },
+        "primaryHover": {
+          "$value": "{primitive.color.digital.blue}"
+        },
+        "primaryForeground": {
+          "$value": "{primitive.color.neutral.100}"
+        }
+      },
+      "login": {
+        "backgroundStart": {
+          "$value": "{primitive.color.neutral.black}"
+        },
+        "backgroundEnd": {
+          "$value": "{primitive.color.neutral.900}"
+        },
+        "foreground": {
+          "$value": "{primitive.color.neutral.100}"
+        },
+        "fieldOverlay": {
+          "$value": "{primitive.color.alpha.white08}"
+        },
+        "fieldBorder": {
+          "$value": "{primitive.color.alpha.white35}"
+        },
+        "fieldBorderFocus": {
+          "$value": "{primitive.color.alpha.white70}"
+        },
+        "action": {
+          "$value": "{primitive.color.digital.blue}"
+        },
+        "actionForeground": {
+          "$value": "{primitive.color.neutral.100}"
+        },
+        "actionHover": {
+          "$value": "{primitive.color.digital.electric}"
+        }
+      }
+    },
+    "gradient": {
+      "$type": "string",
+      "staticLight": {
+        "$value": "{primitive.gradient.staticLight}"
+      },
+      "staticDark": {
+        "$value": "{primitive.gradient.staticDark}"
+      }
+    },
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "sans": {
+          "$value": "{primitive.font.family.sans}"
+        },
+        "serif": {
+          "$value": "{primitive.font.family.sans}"
+        }
+      },
+      "size": {
+        "$type": "dimension",
+        "xs": {
+          "$value": "{primitive.font.size.xs}"
+        },
+        "base": {
+          "$value": "{primitive.font.size.base}"
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "regular": {
+          "$value": "{primitive.font.weight.regular}"
+        },
+        "medium": {
+          "$value": "{primitive.font.weight.medium}"
+        },
+        "semibold": {
+          "$value": "{primitive.font.weight.semibold}"
+        },
+        "bold": {
+          "$value": "{primitive.font.weight.bold}"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{primitive.radius.sm}"
+      },
+      "md": {
+        "$value": "{primitive.radius.md}"
+      },
+      "lg": {
+        "$value": "{primitive.radius.lg}"
+      },
+      "full": {
+        "$value": "{primitive.radius.full}"
+      }
+    },
+    "spacing": {
+      "$type": "dimension",
+      "xs": {
+        "$value": "{primitive.spacing.xs}"
+      },
+      "sm": {
+        "$value": "{primitive.spacing.sm}"
+      },
+      "md": {
+        "$value": "{primitive.spacing.md}"
+      },
+      "lg": {
+        "$value": "{primitive.spacing.lg}"
+      },
+      "xl": {
+        "$value": "{primitive.spacing.xl}"
+      }
+    }
+  }
+}
