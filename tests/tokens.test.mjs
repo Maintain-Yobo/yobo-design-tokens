@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import { findDrift } from '../bin/design-tokens.mjs';
+import { findDrift } from '../bin/drift-check.mjs';
 import { buildAll } from '../scripts/build.mjs';
 import {
   assertNoNameCollisions,

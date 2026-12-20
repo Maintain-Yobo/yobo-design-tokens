@@ -63,16 +63,16 @@ npx design-tokens check --theme life packages/react-router/app packages/payload/
 npx design-tokens check --theme pro packages/react-router/app packages/payload/src
 ```
 
-Pass explicit consumer source paths; do not point it at this package's token source.
+Pass explicit consumer source paths; do not point it at this package's token source. A passing run names how many files it scanned, so a run that scanned nothing is visible.
 
 ## Source and build contract
 
 - `tokens/foundation.tokens.json` owns primitive values.
 - `tokens/themes/*.tokens.json` contains aliases only. A theme never repeats a raw value.
 - `npm run build` runs Style Dictionary 5.5.1 and replaces `dist/` deterministically.
-- `npm test` validates DTCG shape and aliases, identifier collisions, approved brand values, WCAG AA login contrast, deterministic output, and the drift checker.
+- `npm test` validates DTCG shape and aliases, identifier collisions, approved brand values, WCAG AA login contrast, deterministic output, and the drift checker, including the CLI run through linked paths the way pnpm and npm install it.
 - `npm run check` builds and runs the full test suite.
-- `npm run pack:check` creates the real tarball in an isolated temporary directory, installs it into an empty consumer, and resolves/imports every public artifact class.
+- `npm run pack:check` creates the real tarball in an isolated temporary directory, installs it into an empty consumer, resolves/imports every public artifact class, and runs the installed `design-tokens` bin against a clean and a drifting file.
 
 The v1 source uses the supported DTCG subset of `$type`, `$value`, inherited types, and curly-brace aliases. Colors intentionally remain hex strings because this matches the current applications and Style Dictionary 5.5.1 builds them reliably. It does not claim the structured color-object representation from the DTCG 2025.10 format; adopting that representation requires an explicitly tested migration.
 
