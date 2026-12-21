@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -49,6 +49,22 @@ try {
     ],
     { cwd: consumer, stdio: 'pipe' },
   );
+
+  // Run the installed bin the way consumers do: through npm's node_modules/.bin
+  // link. A check that silently skips must not pass here.
+  await writeFile(join(consumer, 'clean.css'), '.a { color: var(--yobo-color-action-primary); }\n');
+  await writeFile(join(consumer, 'drifting.css'), '.a { color: #0000ff; }\n');
+  const bin = join(consumer, 'node_modules/.bin/design-tokens');
+  const check = (file) =>
+    spawnSync(bin, ['check', '--theme', 'pro', file], { cwd: consumer, encoding: 'utf8' });
+  const drifting = check('drifting.css');
+  if (drifting.status !== 1 || !drifting.stderr.includes('brand literal #0000ff')) {
+    throw new Error(`Installed bin did not reject drift:\n${drifting.stdout}${drifting.stderr}`);
+  }
+  const clean = check('clean.css');
+  if (clean.status !== 0 || !clean.stdout.includes('pro token drift check passed (1 target(s), 1 file(s))')) {
+    throw new Error(`Installed bin did not pass a clean file:\n${clean.stdout}${clean.stderr}`);
+  }
   console.log(`Pack smoke test passed: ${filename}`);
 } finally {
   await rm(temporaryRoot, { recursive: true, force: true });
